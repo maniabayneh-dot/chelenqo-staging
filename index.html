@@ -375,14 +375,14 @@ window.addEventListener("error",function(e){
 <div id="resultsList"></div>
 </section>
 </main>
-<footer>&copy; 2026 Chelenqo Secondary School · <a href="./registration.html">New student? Register online</a></footer>
+<footer>&copy; 2026 Chelenqo Secondary School · <span>Student registration is not enabled in this staging build.</span></footer>
 <script>
 "use strict";
 const SUPABASE_URL="https://czjeucukpglwpdgikrfi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_W22ZrJqQUmPOpP62G1nSYw_Lr-hQkOj";
 const REQUIRED_SCHOOL_ID="CHELENQO";
 const TURNSTILE_SITE_KEY="0x4AAAAAAGCCoGUVEAouz5uS";
-const AUTH_REDIRECT_URL="https://maniabayneh-dot.github.io/chelenqo-digital-examination-system/index-staging.html";
+const AUTH_REDIRECT_URL=window.location.origin+window.location.pathname;
 let studentCaptchaWidget=null;
 let staffCaptchaWidget=null;
 let resetCaptchaWidget=null;
