@@ -971,7 +971,7 @@ async function loadStudentExams(){
 }
 async function startExam(ex){
  try{
-  const {data:q,error:qe}=await db.from("exam_questions").select("id,question_text,options,marks,question_order").eq("exam_id",ex.id).order("question_order");
+  const {data:q,error:qe}=await db.rpc("get_student_exam_questions",{p_exam_id:ex.id});
   if(qe)throw qe;if(!q?.length)throw Error("This examination has no questions.");
   const {data:aid,error:ae}=await db.rpc("start_student_exam",{p_exam_id:ex.id});if(ae)throw ae;
   const {data:attempt,error:attemptError}=await db.from("exam_attempts").select("started_at,answers,status,submitted_at").eq("id",aid).single();
@@ -1205,7 +1205,7 @@ async function loadTeacherAssignments(){
    if(!confirm("Remove this teacher's subject assignment?"))return;
    remove.disabled=true;
    try{
-    const {error}=await db.from("teacher_subject_assignments").delete().eq("id",a.id);
+    const {error}=await db.rpc("admin_remove_teacher_subject",{p_assignment_id:a.id});
     if(error)throw error;
     message("assignmentMessage","Assignment removed.","success");
     await loadTeacherAssignments();
@@ -1226,9 +1226,8 @@ async function assignTeacherToSubject(){
   const {data:existing,error:checkError}=await db.from("teacher_subject_assignments").select("id").eq("teacher_id",teacherId).eq("subject_id",subjectId).maybeSingle();
   if(checkError)throw checkError;
   if(existing)throw Error("This teacher is already assigned to this subject.");
-  const {data:{user}}=await db.auth.getUser();
-  const {error}=await db.from("teacher_subject_assignments").insert({
-   teacher_id:teacherId,subject_id:subjectId,assigned_by:user?.id||null
+  const {error}=await db.rpc("admin_assign_teacher_subject",{
+   p_teacher_id:teacherId,p_subject_id:subjectId
   });
   if(error)throw error;
   message("assignmentMessage","Teacher assigned successfully. The teacher can now prepare examinations for this subject.","success");
