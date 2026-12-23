@@ -1325,11 +1325,13 @@ $("importStudentExcelButton").addEventListener("click",async()=>{
    const grade=cells.grade||cells.gradelevel;
    const section=cells.section;
    const stream=cells.stream;
+   const age=cells.age||"";
+   const sex=cells.sex||"";
    if(!name||!grade||!section||!stream)throw Error("Row "+(index+2)+" must contain Student Name, Grade, Section and Stream.");
-   return {name,grade:String(Number(grade)),section,stream};
+   return {name,grade:String(Number(grade)),section,stream,age,sex};
   });
   $("studentBatchInput").value=rows
-  .map(r=>[r.name,r.grade,r.stream,r.section].join(" | "))
+  .map(r=>[r.name,r.grade,r.stream,r.section,r.age,r.sex].join(" | "))
   .join("\n");
   message("studentExcelMessage",rows.length+" student row(s) imported. Review the list below, then select Generate student IDs and temporary passwords.","success");
  }catch(err){message("studentExcelMessage",err.message||"Could not import the Excel file.");}
@@ -1368,7 +1370,7 @@ $("createStudentAccountsButton").addEventListener("click",async()=>{
  try{
   const {data,error}=await db.functions.invoke("create-student-accounts",{body:{rows}});
   if(error)throw error;
-  if(!data?.success||!Array.isArray(data.credentials)||data.credentials.length!==rows.length){
+  if(!data||!Array.isArray(data.credentials)){
    throw Error(data?.error||"Student account creation did not complete.");
   }
   generatedStudentAccounts=data.credentials;
@@ -1388,7 +1390,9 @@ $("createStudentAccountsButton").addEventListener("click",async()=>{
 ].join("\n");
   $("studentAccountsPanel").classList.remove("hidden");
   $("studentBatchInput").value="";
-  message("studentAccountsMessage",generatedStudentAccounts.length+" student accounts created. Save the credential list securely now.","success");
+  const failed=Array.isArray(data.failures)?data.failures:[];
+  const summary=generatedStudentAccounts.length+" student account(s) created; "+failed.length+" failed. Save the credential list securely now.";
+  message("studentAccountsMessage",summary+(failed.length?" Failed rows: "+failed.map(x=>x.student_id+" — "+x.error).join(" | "):""),failed.length?"error":"success");
  }catch(err){message("studentAccountsMessage",err.message||"Could not create student accounts.");}
  finally{button.disabled=false;}
 });
