@@ -1033,7 +1033,7 @@ function showAnswerReview(){
  const unanswered=questions.map((q,i)=>({q,i})).filter(x=>!(answers[x.q.id]!==undefined&&answers[x.q.id]!==null&&String(answers[x.q.id]).trim()!==""));
  $("reviewAnsweredCount").textContent=`Answered: ${answered.length} of ${questions.length}`;
  $("reviewUnansweredCount").textContent=`Unanswered: ${unanswered.length}`;
- const fill=(id,items,kind)=>{const box=$(id);box.innerHTML="";if(!items.length){const note=document.createElement("p");note.textContent="None";box.append(note);return;}items.forEach(({i})=>{const b=document.createElement("button");b.type="button";b.className=kind;b.textContent=String(i+1);b.setAttribute("aria-label",`Go to question ${i+1}`);b.addEventListener("click",()=>{currentQuestion=i;showQuestionWorkspace();renderQuestion();});box.append(b);});};
+ const fill=(id,items,kind)=>{const box=$(id);box.innerHTML="";if(!items.length){const note=document.createElement("p");note.textContent="None";box.append(note);return;}items.forEach(({q,i})=>{const b=document.createElement("button");b.type="button";b.className=kind;const selected=answers[q.id];b.textContent=kind==="answered"?`Q${i+1} — ${selected}`:`Q${i+1}`;b.setAttribute("aria-label",kind==="answered"?`Question ${i+1}, selected answer ${selected}. Go to question.`:`Question ${i+1}, unanswered. Go to question.`);b.addEventListener("click",()=>{currentQuestion=i;showQuestionWorkspace();renderQuestion();});box.append(b);});};
  fill("reviewAnsweredList",answered,"answered");
  fill("reviewUnansweredList",unanswered,"unanswered");
  $("questionWorkspace").classList.add("hidden");$("reviewPanel").classList.remove("hidden");
