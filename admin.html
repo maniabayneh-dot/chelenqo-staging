@@ -1325,11 +1325,13 @@ $("importStudentExcelButton").addEventListener("click",async()=>{
    const grade=cells.grade||cells.gradelevel;
    const section=cells.section;
    const stream=cells.stream;
+   const age=cells.age;
+   const sex=cells.sex;
    if(!name||!grade||!section||!stream)throw Error("Row "+(index+2)+" must contain Student Name, Grade, Section and Stream.");
-   return {name,grade:String(Number(grade)),section,stream};
+   return {name,grade:String(Number(grade)),section,stream,age,sex};
   });
   $("studentBatchInput").value=rows
-  .map(r=>[r.name,r.grade,r.stream,r.section].join(" | "))
+  .map(r=>[r.name,r.grade,r.stream,r.section,r.age,r.sex].join(" | "))
   .join("\n");
   message("studentExcelMessage",rows.length+" student row(s) imported. Review the list below, then select Generate student IDs and temporary passwords.","success");
  }catch(err){message("studentExcelMessage",err.message||"Could not import the Excel file.");}
