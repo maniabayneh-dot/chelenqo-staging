@@ -975,7 +975,7 @@ async function loadStudentExams(){
 }
 async function startExam(ex){
  try{
-  const {data:q,error:qe}=await db.from("exam_questions").select("id,question_text,options,marks,question_order").eq("exam_id",ex.id).order("question_order");
+  const {data:q,error:qe}=await db.rpc("get_student_exam_questions",{p_exam_id:ex.id});
   if(qe)throw qe;if(!q?.length)throw Error("This examination has no questions.");
   const {data:aid,error:ae}=await db.rpc("start_student_exam",{p_exam_id:ex.id});if(ae)throw ae;
   const {data:attempt,error:attemptError}=await db.from("exam_attempts").select("started_at,answers,status,submitted_at").eq("id",aid).single();
