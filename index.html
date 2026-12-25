@@ -843,7 +843,7 @@ async function restoreVerifiedStudentSession() {
  if(error)throw error;
  if(profile?.role==="admin"||profile?.role==="teacher")return false;
  if(profile?.role!=="student"||profile?.school_id!=="CHELENQO"||!profile.student_code)return false;
- const {data,error:verifyError}=await db.rpc("get_verified_student_profile");
+ const {data,error:verifyError}=await db.rpc("get_verified_student_profile_with_demographics");
  if(verifyError)throw verifyError;
  const row=Array.isArray(data)?data[0]:data;
  if(!row?.student_code)return false;
@@ -863,7 +863,7 @@ $("studentLoginForm").addEventListener("submit",async e=>{
    if(profileError)throw profileError;
    if(p?.role==="admin"||p?.role==="teacher")throw Error("Sign out of the staff account before student login.");
    if(p?.role==="student"&&p.school_id==="CHELENQO"&&p.student_code){
-    const {data:existing,error:existingError}=await db.rpc("get_verified_student_profile");
+    const {data:existing,error:existingError}=await db.rpc("get_verified_student_profile_with_demographics");
     if(existingError)throw existingError;
     const existingStudent=Array.isArray(existing)?existing[0]:existing;
     if(existingStudent?.student_code){
@@ -895,7 +895,7 @@ $("studentLoginForm").addEventListener("submit",async e=>{
    await db.auth.signOut();
    throw Error("This login is not registered as a CHELENQO student account.");
   }
-  const {data,error}=await db.rpc("get_verified_student_profile");
+  const {data,error}=await db.rpc("get_verified_student_profile_with_demographics");
   if(error)throw error;
   const row=Array.isArray(data)?data[0]:data;
   if(!row?.student_code){await db.auth.signOut();throw Error("Student account is not linked to a valid CHELENQO registration.");}
