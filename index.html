@@ -1864,7 +1864,8 @@ async function getFilteredResultRows(){
  // consistently in the browser. This avoids exact-match/casing differences in RPC filters.
  const {data,error}=await db.rpc("get_admin_student_results_v2",{p_grade_level:null,p_section:null,p_stream:null,p_subject_id:null,p_exam_id:null});
  if(error)throw error;
- const norm=value=>String(value??"").trim().replace(/\\s+/g," ").toLocaleLowerCase();
+ const norm=value=>String(value??"").trim().replace(/\s+/g," ").toLocaleLowerCase();
+ const normYear=value=>norm(value).replace(/\s+/g,"").replace(/\.?e\.?c\.?$/i,"").replace(/\.$/,"");
  let rows=data||[];
  if(grade)rows=rows.filter(r=>Number(r.grade_level)===Number(grade));
  if(section)rows=rows.filter(r=>norm(r.section)===norm(section));
@@ -1872,7 +1873,7 @@ async function getFilteredResultRows(){
  if(subject)rows=rows.filter(r=>String(r.subject_id||"")===subject);
  if(exam)rows=rows.filter(r=>String(r.exam_id||"")===exam);
  if(semester)rows=rows.filter(r=>norm(r.semester)===norm(semester));
- if(academicYear)rows=rows.filter(r=>norm(r.academic_year)===norm(academicYear));
+ if(academicYear)rows=rows.filter(r=>normYear(r.academic_year)===normYear(academicYear));
  return rows;
 }
 async function renderResults(){
