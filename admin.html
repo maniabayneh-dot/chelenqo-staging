@@ -204,8 +204,8 @@ window.addEventListener("error",function(e){
 <div class="item">
   <div class="grid">
     <div>
-      <label for="studentManagementSearch">Search student</label>
-      <input id="studentManagementSearch" type="search" maxlength="80" placeholder="Student ID or student name">
+      <label for="studentManagementSearch">Search student information by ID or name</label>
+      <input id="studentManagementSearch" type="search" maxlength="80" placeholder="Enter student ID (e.g. CHS-12-0002) or student name">
     </div>
     <div style="display:flex;align-items:end">
       <button id="loadStudentRosterButton" type="button" class="primary">Load Student Roster</button>
@@ -363,6 +363,10 @@ window.addEventListener("error",function(e){
 <div>
 <label for="resultAcademicYear">Academic year</label>
 <input id="resultAcademicYear" maxlength="20" placeholder="e.g. 2018 E.C.">
+</div>
+<div>
+<label for="resultStudentId">Search results by Student ID</label>
+<input id="resultStudentId" type="search" maxlength="40" autocapitalize="characters" placeholder="e.g. CHS-12-0002">
 </div>
 </div>
 <div>
@@ -775,6 +779,7 @@ $("clearResultFiltersButton").addEventListener("click",async()=>{
   $("resultExam").innerHTML='<option value="">All examinations</option>';
   $("resultSemester").value="";
   $("resultAcademicYear").value="";
+  $("resultStudentId").value="";
   $("resultsList").textContent="";
   $("resultsSummary").textContent="";
   message("resultsMessage","Result filters cleared.","muted");
@@ -1858,9 +1863,9 @@ function buildResultRoster(rows){
 }
 async function getFilteredResultRows(){
  if(currentRole!=="admin"||!await refreshAdmin())throw Error("Administrator sign-in required.");
- const grade=getResultGradeValue(),section=$("resultSection").value.trim(),stream=$("resultStream").value||null,subject=$("resultSubject").value||null,exam=$("resultExam").value||null,semester=$("resultSemester").value||null,academicYear=$("resultAcademicYear").value.trim()||null;
+ const grade=getResultGradeValue(),section=$("resultSection").value.trim(),stream=$("resultStream").value||null,subject=$("resultSubject").value||null,exam=$("resultExam").value||null,semester=$("resultSemester").value||null,academicYear=$("resultAcademicYear").value.trim()||null,studentId=$("resultStudentId").value.trim().toUpperCase();
  const {data,error}=await db.rpc("get_admin_student_results_v2",{p_grade_level:grade?Number(grade):null,p_section:section||null,p_stream:stream,p_subject_id:subject,p_exam_id:exam});if(error)throw error;
- let rows=data||[];if(semester)rows=rows.filter(r=>r.semester===semester);if(academicYear)rows=rows.filter(r=>String(r.academic_year||"").trim().toLowerCase()===academicYear.toLowerCase());return rows;
+ let rows=data||[];if(semester)rows=rows.filter(r=>r.semester===semester);if(academicYear)rows=rows.filter(r=>String(r.academic_year||"").trim().toLowerCase()===academicYear.toLowerCase());if(studentId)rows=rows.filter(r=>String(r.student_code||"").trim().toUpperCase()===studentId);return rows;
 }
 async function renderResults(){
  const box=$("resultsList");box.textContent="Loading…";$("resultsSummary").textContent="";try{const rows=await getFilteredResultRows();if(!rows.length){box.textContent="No submitted or graded results match the selected filters.";return;}const {roster,subjects}=buildResultRoster(rows);const avg=roster.length?roster.reduce((a,b)=>a+b.overall,0)/roster.length:0;$("resultsSummary").textContent="Students: "+roster.length+" | Subjects: "+subjects.length+" | Overall class average: "+avg.toFixed(2)+"% | Highest: "+(roster.length?roster[0].overall.toFixed(2):"0")+"% | Lowest: "+(roster.length?roster[roster.length-1].overall.toFixed(2):"0")+"%";box.innerHTML="";const table=document.createElement("table");table.style.width="100%";table.style.borderCollapse="collapse";table.style.marginTop="14px";const headers=["Rank","Student ID","Student Name","Age","Sex","Grade","Stream","Section"];subjects.forEach(s=>headers.push(s+" — Sem I Avg",s+" — Sem II Avg",s+" — Annual Avg"));headers.push("Overall Avg","Status");const thead=document.createElement("thead"),trh=document.createElement("tr");headers.forEach(h=>{const th=document.createElement("th");th.textContent=h;th.style.padding="8px";th.style.borderBottom="2px solid #cbd5e1";th.style.textAlign="left";trh.append(th);});thead.append(trh);table.append(thead);const tbody=document.createElement("tbody");roster.forEach(r=>{const vals=[r.rank,r.student_code||"—",r.full_name||"—",r.age??"—",r.sex||"—",r.grade_level,r.stream,r.section||"—"];subjects.forEach(s=>{const x=r.subjectResults[s]||{};vals.push(x.semesterI==null?"—":x.semesterI.toFixed(2)+"%");vals.push(x.semesterII==null?"—":x.semesterII.toFixed(2)+"%");vals.push(x.annual==null?"—":x.annual.toFixed(2)+"%");});vals.push(r.overall.toFixed(2)+"%",r.status);const tr=document.createElement("tr");vals.forEach(v=>{const td=document.createElement("td");td.textContent=String(v);td.style.padding="8px";td.style.borderBottom="1px solid #e2e8f0";tr.append(td);});tbody.append(tr);});table.append(tbody);box.append(table);}catch(err){box.textContent="";message("resultsMessage",err.message||"Could not generate result roster.");}}
