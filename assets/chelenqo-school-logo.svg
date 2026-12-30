@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">CHELENQO Secondary School crest</title>
+<desc id="desc">A blue and gold school crest with an open book, torch and laurel branches.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d56b"/><stop offset="1" stop-color="#b88619"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e7f0fb"/></linearGradient>
+</defs>
+<circle cx="256" cy="248" r="220" fill="url(#blue)" stroke="#123c69" stroke-width="16"/>
+<circle cx="256" cy="248" r="193" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<path d="M102 320 Q72 245 105 169 M410 320 Q440 245 407 169" fill="none" stroke="#a47b16" stroke-width="9" stroke-linecap="round"/>
+<g fill="url(#gold)" stroke="#8a6816" stroke-width="2">
+ <path d="M107 295q-35-5-38-35q31 1 38 35M96 258q-32-13-28-42q29 9 28 42M94 218q-25-21-13-46q25 17 13 46M111 180q-15-27 4-47q17 24-4 47"/>
+ <path d="M405 295q35-5 38-35q-31 1-38 35M416 258q32-13 28-42q-29 9-28 42M418 218q25-21 13-46q-25 17-13 46M401 180q15-27-4-47q-17 24 4 47"/>
+</g>
+<path d="M256 86c-27 31-31 51-17 69c-1-20 13-28 17-41c8 15 25 25 16 45c25-22 12-52-16-73z" fill="#e8a51b" stroke="#9b6410" stroke-width="4"/>
+<path d="M237 154h38l-5 18h-28z" fill="#123c69"/><path d="M244 172h24v13h-24z" fill="#a47b16"/>
+<path d="M155 222q48-18 101 15q53-33 101-15v118q-50-14-101 20q-51-34-101-20z" fill="#fff" stroke="#123c69" stroke-width="9" stroke-linejoin="round"/>
+<path d="M256 237v123M166 236q42-12 80 13v87q-38-23-80-12zM346 236q-42-12-80 13v87q38-23 80-12z" fill="#e8f2ff" stroke="#1769aa" stroke-width="5"/>
+<path d="M178 255q31-7 58 8M178 275q31-7 58 8M334 255q-31-7-58 8M334 275q-31-7-58 8" fill="none" stroke="#7aa7d5" stroke-width="4" stroke-linecap="round"/>
+<path d="M75 367q181 46 362 0l-17 48q-164 40-328 0z" fill="#123c69" stroke="#fff" stroke-width="5"/>
+<text x="256" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#fff">KNOWLEDGE • EXCELLENCE • FUTURE</text>
+<text x="256" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" letter-spacing="1.2" fill="#123c69">CHELENQO SECONDARY SCHOOL</text>
+</svg>
