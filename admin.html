@@ -45,6 +45,63 @@ window.addEventListener("error",function(e){
 <!-- Cloudflare Turnstile: one official API loader shared by student and staff login. -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer onload="window.__CHELENQO_TURNSTILE_LOADED=true; window.__CHELENQO_TURNSTILE_SCRIPT_ERROR=false; if(typeof initTurnstile==='function') initTurnstile();" onerror="window.__CHELENQO_TURNSTILE_SCRIPT_ERROR=true; console.error('CHELENQO: Turnstile API failed to load.');"></script>
 <style>#stagingWarning{background:#991b1b;color:#fff;text-align:center;padding:12px;font-weight:bold;position:sticky;top:0;z-index:9999}</style>
+
+<style id="chelenqo-professional-dashboard-v1">
+:root{
+ --che-navy:#123c69;--che-blue:#1769aa;--che-ink:#172554;
+ --che-muted:#64748b;--che-line:#dbe4ef;--che-surface:#ffffff;
+ --che-soft:#f5f8fc;--che-radius:16px;
+}
+body{background:#eef3f9;color:var(--che-ink);font-family:Arial,sans-serif;line-height:1.55}
+header{padding:20px 16px 22px;background:linear-gradient(135deg,#123c69,#1d568a);box-shadow:0 4px 18px #123c6920}
+header h1{letter-spacing:.2px}
+nav{position:relative;z-index:5;background:#fff;border-bottom:1px solid var(--che-line);box-shadow:0 3px 12px #123c690d;padding:12px 14px}
+nav button{min-width:150px;border-radius:10px;font-weight:700;transition:filter .15s ease,transform .15s ease}
+nav button:hover,button:hover{filter:brightness(1.06)}
+.container{max-width:1160px;margin:24px auto;padding:0 16px}
+.card{background:var(--che-surface);border:1px solid #e4ebf3;border-radius:var(--che-radius);box-shadow:0 8px 28px #123c690c;padding:clamp(16px,2.2vw,26px);margin-bottom:20px}
+.card>h2{font-size:clamp(22px,3vw,28px);line-height:1.25;color:var(--che-navy);margin:2px 0 12px}
+.card h3{color:#173e68;margin:20px 0 10px}
+.card h4{color:#234c74;margin:16px 0 8px}
+.card p{line-height:1.6}
+#teacherPanel>h2{padding-bottom:14px;border-bottom:1px solid var(--che-line)}
+#teacherPanel>hr{border:0;border-top:1px solid var(--che-line);margin:22px 0}
+#teacherPanel>.item,#teacherPanel section.item,.item{background:var(--che-soft);border:1px solid var(--che-line);border-radius:12px;padding:16px;margin:12px 0}
+#adminStatus{border-radius:10px;padding:13px 15px;font-weight:600}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+label{color:#263f5d;font-size:14px;margin:12px 0 6px}
+input,select,textarea{border:1px solid #cbd7e5;border-radius:9px;background:#fff;color:#172554;min-height:44px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3982bd;box-shadow:0 0 0 3px #3982bd20}
+textarea{line-height:1.5}
+button{border-radius:9px;font-weight:600;min-height:42px;box-shadow:0 2px 5px #0f29400d}
+button.primary{background:#15803d}
+button.secondary{background:#526579}
+button.danger{background:#b4232f}
+.notice,.success{border-radius:10px;padding:13px 15px}
+.muted{color:var(--che-muted)}
+#studentPanel{max-width:760px;margin-left:auto;margin-right:auto}
+#studentVerifiedPanel{border:1px solid #b8e2c6;border-radius:12px}
+#studentVerifiedPanel>p{padding:4px 0;border-bottom:1px solid #dcefe2}
+#examPanel .info,#resultsSummary,#teacherResultsSummary,#examStatusSummary{background:#f3f7fb;border:1px solid var(--che-line);border-radius:10px;padding:12px 14px}
+#examList .item,#studentManagementList .item,#teacherAssignmentsList .item,#teacherResultsList .item,#resultsList .item{background:#fff;border:1px solid var(--che-line);border-radius:11px;padding:14px;margin:10px 0}
+#examListHeading{margin-top:26px}
+#examList table,#resultsList table,#teacherResultsList table,#studentManagementList table{background:#fff;border-radius:10px;overflow:hidden}
+#examList th,#resultsList th,#teacherResultsList th,#studentManagementList th{background:#eaf1f8;color:#173e68}
+#examList td,#resultsList td,#teacherResultsList td,#studentManagementList td{border-color:#dbe4ef}
+#transcriptPanel,#examPreviewPanel{border:1px solid var(--che-line);border-radius:12px}
+footer{margin-top:30px;border-top:1px solid var(--che-line);background:#f8fafc}
+@media(max-width:600px){
+ .container{margin:14px auto;padding:0 10px}
+ .card{border-radius:13px;padding:15px;margin-bottom:14px}
+ nav{gap:7px;padding:9px}
+ nav button{flex:1 1 145px;min-width:0;font-size:14px}
+ #teacherPanel>.item,#teacherPanel section.item,.item{padding:12px}
+ button{max-width:100%;white-space:normal;line-height:1.3}
+ #examList table,#resultsList table,#teacherResultsList table{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){button,input,select,textarea{transition:none}}
+</style>
+
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
