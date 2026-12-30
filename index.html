@@ -130,6 +130,42 @@ main.container{max-width:1040px;margin-top:26px}
 }
 </style>
 
+<style id="chelenqo-dashboard-refinement">
+/* Dashboard-only presentation layer. Existing forms, IDs, data and event handlers are unchanged. */
+#teacherPanel,#resultsPanel{max-width:1100px;margin-left:auto;margin-right:auto}
+#teacherPanel>h2,#resultsPanel>h2{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid #e5edf5;margin-bottom:18px}
+#teacherPanel>h2:before,#resultsPanel>h2:before{content:"";display:inline-block;width:7px;height:30px;border-radius:8px;background:#1769aa;flex:0 0 7px}
+#teacherPanel h3,#resultsPanel h3{font-size:clamp(17px,2.2vw,20px);letter-spacing:-.01em;margin:22px 0 10px}
+#teacherPanel .item,#resultsPanel .item{background:#fbfdff;border:1px solid #dce6f0;border-radius:13px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #102f5208}
+#teacherPanel .item>h3:first-child{margin-top:0}
+#teacherPanel .grid{align-items:start;gap:14px}
+#teacherPanel button,#resultsPanel button{min-height:42px}
+#teacherPanel button.secondary,#resultsPanel button.secondary{background:#e8eef5;color:#193b60;box-shadow:none}
+#teacherPanel button.secondary:hover:not(:disabled),#resultsPanel button.secondary:hover:not(:disabled){background:#dbe7f3}
+#teacherPanel input[type=file]{padding:10px;background:#f8fafc}
+#teacherPanel table,#resultsPanel table{min-width:680px;background:#fff;border-collapse:separate;border-spacing:0;border:1px solid #dce5ee;border-radius:10px;overflow:hidden}
+#teacherPanel th,#resultsPanel th{position:sticky;top:0;z-index:1;background:#eaf1f8;color:#183957;font-weight:750;white-space:nowrap}
+#teacherPanel td,#teacherPanel th,#resultsPanel td,#resultsPanel th{padding:10px 11px;border-bottom:1px solid #e7edf3}
+#teacherPanel tbody tr:nth-child(even),#resultsPanel tbody tr:nth-child(even){background:#f8fbfe}
+#teacherPanel tbody tr:last-child td,#resultsPanel tbody tr:last-child td{border-bottom:0}
+#resultsList,#teacherResultsList,#studentManagementList{max-width:100%;overflow-x:auto;border-radius:10px}
+#adminStatus{border-radius:10px;padding:13px 15px;font-weight:650}
+#studentVerifiedPanel{border-radius:14px;border:1px solid #cce8d5;padding:20px}
+#studentVerifiedPanel>p{padding:8px 0;border-bottom:1px solid #dcefe2;margin:0}
+#studentVerifiedPanel>p:last-of-type{border-bottom:0}
+#examPanel #timer{font-variant-numeric:tabular-nums;font-weight:800;background:#fff1f2;padding:7px 12px;border-radius:9px}
+#resultPanel #resultScore{font-size:clamp(24px,4vw,34px);color:#1769aa}
+#teacherPanel .notice,#resultsPanel .notice{font-size:14px}
+@media(max-width:600px){
+ #teacherPanel,#resultsPanel{padding:16px 13px}
+ #teacherPanel>h2,#resultsPanel>h2{font-size:22px}
+ #teacherPanel .item,#resultsPanel .item{padding:14px}
+ #teacherPanel button,#resultsPanel button{width:100%;margin:4px 0}
+ #teacherPanel .grid{grid-template-columns:minmax(0,1fr)}
+ #teacherPanel table,#resultsPanel table{font-size:13px}
+ #studentVerifiedPanel{padding:15px}
+}
+</style>
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
