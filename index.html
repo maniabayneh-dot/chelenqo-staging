@@ -99,6 +99,7 @@ nav button{display:inline-flex;align-items:center;justify-content:center;text-al
 .school-mark{width:88px;height:88px;flex:0 0 88px;border:2px solid #dbeafe;border-radius:24px;background:linear-gradient(145deg,#fff,#dceafb);color:#123c69;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 24px #071b332e;transform:rotate(-3deg)}
 .school-mark span{font-size:30px;line-height:1;font-weight:900;letter-spacing:-.08em}
 .school-mark small{font-size:11px;font-weight:800;letter-spacing:.22em;margin-top:5px}
+.school-logo{width:clamp(68px,12vw,112px);height:auto;flex:0 0 auto;filter:drop-shadow(0 8px 14px #071b3340)}
 .hero-copy{max-width:680px}
 .hero-copy .hero-eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:#bfdbfe;margin:0 0 7px}
 .hero-copy h1{font-size:clamp(25px,5vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 9px}
@@ -119,7 +120,7 @@ main.container{max-width:1040px;margin-top:26px}
 @media(max-width:600px){
  .portal-hero{padding:30px 17px}
  .hero-brand{gap:14px;justify-content:flex-start}
- .school-mark{width:64px;height:64px;flex-basis:64px;border-radius:18px}
+ .school-logo{width:68px;max-width:22vw}
  .school-mark span{font-size:24px}
  .school-mark small{font-size:9px;margin-top:3px}
  .hero-copy .hero-eyebrow{font-size:10px;letter-spacing:.12em}
@@ -211,7 +212,7 @@ main.container{max-width:1040px;margin-top:26px}
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
 <header class="portal-hero">
 <div class="hero-brand">
-  <div class="school-mark" aria-hidden="true"><span>CH</span><small>SS</small></div>
+  <img class="school-logo" src="assets/chelenqo-school-logo.svg" alt="CHELENQO Secondary School crest">
   <div class="hero-copy">
     <p class="hero-eyebrow">CHELENQO SECONDARY SCHOOL</p>
     <h1>Digital Examination Portal</h1>
