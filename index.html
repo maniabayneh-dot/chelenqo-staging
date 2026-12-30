@@ -84,6 +84,13 @@ footer{border-top:1px solid var(--line);background:#fff;margin-top:30px}
  header{padding:34px 15px}
  .captcha-box{max-width:100%;overflow-x:auto}
 }
+/* Mobile navigation: keep each action visually separate and readable. */
+nav{align-items:stretch}
+nav button{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.3;margin:0;min-height:46px}
+@media(max-width:600px){
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ nav button{width:100%;min-width:0;max-width:100%;padding:12px 8px;font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}}
 </style>
 
