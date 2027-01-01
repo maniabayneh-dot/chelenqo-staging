@@ -362,6 +362,23 @@ nav button{min-height:62px;flex:1 1 280px;border:2px solid #e6c34e;border-radius
 }
 </style>
 
+
+<style id="chelenqo-mobile-login-flow-refresh">
+/* Mobile-only layout refinements; keep all existing authentication logic intact. */
+@media(max-width:620px){
+ .reference-hero{min-height:0;padding:17px 12px 18px}
+ .reference-crest-wrap{width:118px;height:118px;margin:0 auto 6px}
+ .reference-school-name{gap:7px;font-size:clamp(14px,4vw,19px);line-height:1.15}
+ .reference-school-name span{width:7vw;height:3px}
+ .reference-portal-title{font-size:clamp(29px,7.8vw,38px);line-height:1.04;margin-top:6px}
+ .reference-subtitle{font-size:14px;line-height:1.28;margin:7px auto}
+ .reference-meta{padding:7px 10px;gap:7px;font-size:10px;letter-spacing:.035em;border-width:2px}
+ .hero-chemistry{left:-3%;top:15%;font-size:43px;opacity:.28}
+ .hero-graduation{right:-2%;top:14%;font-size:44px;opacity:.3}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+ nav button{width:100%;min-width:0;min-height:58px;flex:auto;padding:10px 7px;font-size:13px}
+}
+</style>
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
@@ -385,7 +402,7 @@ nav button{min-height:62px;flex:1 1 280px;border:2px solid #e6c34e;border-radius
 <button id="signOutTab" type="button" class="danger hidden">Sign out</button>
 </nav>
 <main class="container">
-<section id="studentPanel" class="card">
+<section id="studentPanel" class="card hidden">
 <h2>CHELENQO Student Login</h2>
 <p>Use your permanent CHELENQO student ID and password. You can sign in on any school laboratory computer.</p>
 <form id="studentLoginForm">
@@ -980,6 +997,7 @@ $("studentTab").addEventListener("click",async()=>{
   studentMustChangePassword=false;
   studentCurrentPassword="";
   showPanel("studentPanel");
+  $("studentPanel").scrollIntoView({behavior:"smooth",block:"start"});
   const {data:{session}}=await db.auth.getSession();
   if(session){
     const {data:p}=await db.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
