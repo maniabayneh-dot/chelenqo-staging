@@ -10,7 +10,7 @@
 <!-- Transparent outer canvas lets the crest sit cleanly on the royal-blue and gold hero background. -->
 <circle cx="400" cy="385" r="340" fill="#fff" stroke="#e7eefc" stroke-width="9"/>
 <circle cx="400" cy="385" r="280" fill="#fff" stroke="#0b328d" stroke-width="8"/>
-<text font-family="Arial,sans-serif" font-size="43" font-weight="800" letter-spacing="1.3" fill="#092b86"><textPath href="#topArc" startOffset="50%" text-anchor="middle">CHELENQO SECONDARY SCHOOL</textPath></text>
+<text font-family="Arial,sans-serif" font-size="42" font-weight="800" letter-spacing="2" fill="#092b86"><textPath href="#topArc" startOffset="50%" text-anchor="middle">CHELENQO SECONDARY SCHOOL</textPath></text>
 <!-- laurel branches -->
 <g fill="url(#gold)" stroke="#a66c08" stroke-width="3" stroke-linejoin="round">
  <path d="M300 555 Q235 510 205 400 Q188 330 215 260" fill="none" stroke="#ad7b13" stroke-width="7"/>
