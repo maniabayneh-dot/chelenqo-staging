@@ -284,20 +284,73 @@ main.container{max-width:1040px;margin-top:26px}
 @media(prefers-reduced-motion:reduce){.portal-hero:before,.portal-hero:after{transition:none}}
 </style>
 
+
+<style id="chelenqo-reference-image-hero">
+/* Staging-only recreation of the user's approved blue-and-gold portal reference. */
+.reference-hero{
+  min-height:510px;padding:24px 18px 26px;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 28%,rgba(32,145,255,.58),transparent 43%),
+    linear-gradient(135deg,#041746 0%,#064a9d 48%,#06265f 100%);
+  isolation:isolate;
+}
+.reference-hero:before{
+  content:"";position:absolute;z-index:-1;inset:-28% -12%;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 5% 10%,transparent 0 34%,#f5c64c 34.2% 35%,transparent 35.2%),
+   radial-gradient(ellipse at 98% 94%,transparent 0 36%,#f5c64c 36.2% 37%,transparent 37.2%),
+   linear-gradient(155deg,transparent 42%,#1686df30 42.2% 54%,transparent 54.2%);
+}
+.reference-hero:after{
+ content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:0;height:24%;
+ background:linear-gradient(0deg,#031b4a9c,transparent);
+ pointer-events:none;
+}
+.reference-crest-wrap{position:relative;z-index:1;margin:0 auto 9px;width:clamp(150px,21vw,205px);height:clamp(150px,21vw,205px)}
+.reference-hero .school-logo{width:100%;height:100%;flex-basis:auto;padding:5px;border:5px solid #f4c84f;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff22,0 10px 32px #00143c88}
+.reference-hero .school-logo-fallback{width:100%;height:100%;border-radius:50%}
+.reference-school-name{display:flex;align-items:center;justify-content:center;gap:13px;color:#f7ce48;font:800 clamp(17px,3.2vw,29px)/1.2 Georgia,serif;letter-spacing:.025em;text-shadow:0 2px 5px #00143c}
+.reference-school-name span{display:block;width:clamp(30px,15vw,180px);height:5px;background:#f4c63f;border-radius:4px;box-shadow:0 2px 0 #06245d}
+.reference-portal-title{margin:8px auto 3px;color:#fff;font-size:clamp(34px,7vw,66px);font-weight:850;line-height:1.05;letter-spacing:-.035em;text-shadow:0 3px 8px #00143c88}
+.reference-subtitle{max-width:760px;margin:10px auto 12px;color:#f1f6ff;font:italic clamp(15px,2.7vw,25px)/1.35 Georgia,serif}
+.reference-meta{display:inline-flex;justify-content:center;align-items:center;gap:12px;margin:4px auto 0;padding:9px 25px;border:3px solid #e9bd35;border-radius:30px;background:#06265ed9;color:#fff;font-size:clamp(11px,1.8vw,17px);letter-spacing:.09em;box-shadow:0 4px 12px #00143c55}
+.hero-decoration{position:absolute;z-index:0;color:#8dd5ff;opacity:.78;pointer-events:none;text-shadow:0 0 16px #35aaff}
+.hero-chemistry{left:5%;top:27%;font-size:clamp(55px,9vw,100px);transform:rotate(-12deg)}
+.hero-chemistry span{display:block;font-size:.62em;margin-top:-12px}
+.hero-graduation{right:5%;top:20%;font-size:clamp(68px,10vw,112px);filter:drop-shadow(0 8px 9px #00143c88)}
+nav{background:linear-gradient(110deg,#05245d,#0752a0);border:0;box-shadow:0 5px 16px #00143c44;padding:14px 16px;gap:14px}
+nav button{min-height:62px;flex:1 1 280px;border:2px solid #e6c34e;border-radius:16px;font-size:clamp(15px,2.1vw,20px);box-shadow:0 5px 12px #00143c55}
+#studentTab{background:linear-gradient(120deg,#1474d2,#06438e);color:#fff}
+#loginTab{background:linear-gradient(120deg,#061c4d,#082d69);color:#fff}
+@media(max-width:620px){
+ .reference-hero{min-height:0;padding:22px 12px 23px}
+ .reference-crest-wrap{width:142px;height:142px;margin-bottom:9px}
+ .reference-school-name{gap:7px;font-size:clamp(14px,4vw,19px)}
+ .reference-school-name span{width:7vw;height:4px}
+ .reference-portal-title{font-size:clamp(31px,8.3vw,42px);line-height:1.05;margin-top:8px}
+ .reference-subtitle{font-size:15px;margin:9px auto}
+ .reference-meta{padding:8px 12px;gap:8px;font-size:10px;letter-spacing:.04em;border-width:2px}
+ .hero-chemistry{left:-3%;top:15%;font-size:46px;opacity:.42}
+ .hero-graduation{right:-2%;top:14%;font-size:48px;opacity:.5}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+ nav button{width:100%;min-width:0;min-height:58px;flex:auto;padding:10px 7px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.reference-hero *{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
-<header class="portal-hero">
-<div class="hero-brand">
-  <img class="school-logo" src="assets/chelenqo-school-crest.svg" alt="CHELENQO Secondary School crest" width="164" height="164" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
-  <div class="school-logo-fallback" hidden aria-label="CHELENQO Secondary School logo"><span>CHSS</span><small>CHELENQO</small></div>
-  <div class="hero-copy">
-    <p class="hero-eyebrow">CHELENQO SECONDARY SCHOOL</p>
-    <h1>Digital Examination Portal</h1>
-    <p class="hero-subtitle">A central place for student examinations and staff academic services</p>
-    <div class="hero-meta"><span>GRADES 9–12</span><span class="meta-dot">•</span><span>STUDENT & STAFF ACCESS</span></div>
+<header class="portal-hero reference-hero">
+  <div class="hero-decoration hero-chemistry" aria-hidden="true">⚛︎ <span>⚗</span></div>
+  <div class="hero-decoration hero-graduation" aria-hidden="true">🎓</div>
+  <div class="reference-crest-wrap">
+    <img class="school-logo" src="assets/chelenqo-school-crest.svg" alt="CHELENQO Secondary School crest" width="164" height="164" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
+    <div class="school-logo-fallback" hidden aria-label="CHELENQO Secondary School logo"><span>CHSS</span><small>CHELENQO</small></div>
   </div>
-</div>
+  <div class="reference-school-name"><span></span>CHELENQO SECONDARY SCHOOL<span></span></div>
+  <div class="reference-portal-title">Digital Examination Portal</div>
+  <p class="hero-subtitle reference-subtitle">A central place for student examinations and staff academic services</p>
+  <div class="hero-meta reference-meta"><span>GRADES 9–12</span><span class="meta-dot">•</span><span>STUDENT & STAFF ACCESS</span></div>
 </header>
 <nav>
 <button id="studentTab" type="button">Student Examination</button>
