@@ -338,6 +338,30 @@ nav button{min-height:62px;flex:1 1 280px;border:2px solid #e6c34e;border-radius
 @media(prefers-reduced-motion:reduce){.reference-hero *{scroll-behavior:auto}}
 </style>
 
+<style id="chelenqo-hero-decoration-spacing-fix">
+/* Staging-only: keep decorative accents outside the hero copy. Login markup and scripts are untouched. */
+.reference-hero:before{
+  background:
+    radial-gradient(circle at 5% 56%,rgba(245,198,76,.25) 0 2px,transparent 3px),
+    radial-gradient(circle at 95% 38%,rgba(245,198,76,.20) 0 2px,transparent 3px),
+    linear-gradient(155deg,transparent 42%,rgba(22,134,223,.12) 42.2% 54%,transparent 54.2%);
+  opacity:.55;
+}
+.reference-hero .hero-chemistry{left:2%;top:26%;opacity:.34}
+.reference-hero .hero-graduation{right:2%;top:22%;opacity:.34}
+.reference-school-name{padding-inline:8px;text-wrap:balance}
+.reference-school-name span{flex:0 1 90px}
+@media(max-width:620px){
+  .reference-hero:before{background:radial-gradient(circle at 7% 55%,rgba(245,198,76,.18) 0 2px,transparent 3px),radial-gradient(circle at 93% 45%,rgba(245,198,76,.16) 0 2px,transparent 3px)}
+  .reference-hero .hero-chemistry{left:1%;top:17%;opacity:.20}
+  .reference-hero .hero-graduation{right:1%;top:17%;opacity:.20}
+  .reference-school-name{gap:7px;padding-inline:2px;letter-spacing:.01em}
+  .reference-school-name span{width:18px;flex:0 0 18px;height:3px}
+  .reference-portal-title{max-width:100%;padding-inline:4px;text-wrap:balance}
+  .reference-subtitle{max-width:34rem;padding-inline:8px;text-wrap:balance}
+}
+</style>
+
 <style id="chelenqo-approved-blue-gold-design">
 /* Approved reference-inspired staging design. The hero remains live HTML; navigation buttons retain their original IDs and handlers. */
 body{background:#062b70}
@@ -389,7 +413,6 @@ main.container{margin-top:22px}
 }
 @media(max-width:370px){nav{grid-template-columns:1fr}nav button{min-height:58px}}
 </style>
-
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
