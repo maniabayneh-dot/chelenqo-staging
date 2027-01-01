@@ -337,6 +337,59 @@ nav button{min-height:62px;flex:1 1 280px;border:2px solid #e6c34e;border-radius
 }
 @media(prefers-reduced-motion:reduce){.reference-hero *{scroll-behavior:auto}}
 </style>
+
+<style id="chelenqo-approved-blue-gold-design">
+/* Approved reference-inspired staging design. The hero remains live HTML; navigation buttons retain their original IDs and handlers. */
+body{background:#062b70}
+#stagingWarning{position:relative;z-index:5}
+.reference-hero{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ padding:clamp(28px,4.2vw,54px) clamp(16px,4vw,48px) 34px;
+ background:
+  radial-gradient(ellipse at 50% 35%,rgba(18,104,235,.78),transparent 55%),
+  linear-gradient(145deg,#0877e9 0%,#0648b7 34%,#062d7e 72%,#034cae 100%);
+ color:#fff;min-height:0
+}
+.reference-hero:before{
+ content:"";position:absolute;inset:-18%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 8% 8%,transparent 0 24%,rgba(28,153,255,.55) 24.3% 26%,transparent 26.4%),
+  radial-gradient(ellipse at 95% 86%,transparent 0 28%,rgba(25,145,255,.42) 28.3% 30%,transparent 30.4%),
+  linear-gradient(150deg,transparent 0 18%,rgba(255,197,47,.98) 18.2% 20%,transparent 20.3%),
+  linear-gradient(166deg,transparent 0 82%,rgba(255,198,50,.95) 82.2% 85%,transparent 85.3%);
+ opacity:.95
+}
+.reference-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 0 43%,rgba(0,14,64,.24) 43.2% 67%,transparent 67.2%)}
+.reference-crest-wrap{display:flex;justify-content:center;align-items:center;margin:0 auto 22px;position:relative;z-index:1}
+.school-logo{width:clamp(142px,29vw,240px);height:clamp(142px,29vw,240px);flex:0 0 auto;object-fit:contain;padding:5px;border:5px solid #f4c53e;border-radius:50%;background:#fff;box-shadow:0 0 0 7px rgba(255,255,255,.13),0 12px 35px rgba(0,12,55,.42)}
+.school-logo-fallback{width:clamp(142px,29vw,240px);height:clamp(142px,29vw,240px);border:5px solid #f4c53e;border-radius:50%;background:#fff;color:#123c69}
+.reference-school-name{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px auto 12px;max-width:1100px;color:#fff;font-size:clamp(17px,3.1vw,34px);font-weight:900;letter-spacing:.045em;line-height:1.2;text-align:center;text-wrap:balance}
+.reference-school-name span{display:block;flex:1 1 90px;max-width:180px;height:7px;border-radius:9px;background:#f7c632;box-shadow:0 1px 5px #00194c}
+.reference-portal-title{margin:12px auto 12px;max-width:1200px;color:#fff;font-size:clamp(34px,7.4vw,78px);font-weight:900;line-height:1.06;letter-spacing:-.035em;text-shadow:0 3px 12px rgba(0,18,74,.35);text-wrap:balance}
+.reference-subtitle{max-width:1000px;margin:0 auto;color:#f4f7ff;font-size:clamp(17px,3vw,31px);font-style:italic;line-height:1.35;text-wrap:balance}
+.reference-meta{display:flex;justify-content:center;align-items:center;gap:14px;width:max-content;max-width:100%;margin:24px auto 0;padding:10px 30px;border:5px solid #f5c638;border-radius:999px;color:#fff;background:rgba(0,25,91,.48);font-size:clamp(14px,2.7vw,25px);font-weight:900;letter-spacing:.025em;text-align:center;line-height:1.2}
+.reference-meta .meta-dot{color:#ffd13c}
+.hero-decoration{color:#75d5ff!important;opacity:.35!important;filter:drop-shadow(0 0 10px #27aaff)}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1160px;margin:0 auto;padding:18px 22px 8px;background:#062b70}
+nav button{min-height:82px;border:4px solid #c8e4ff;border-radius:24px;font-size:clamp(16px,2.3vw,26px);font-weight:850;box-shadow:0 8px 20px rgba(0,13,61,.28)}
+#studentTab{background:linear-gradient(130deg,#087df2,#0751c8);color:#fff}
+#loginTab{background:linear-gradient(130deg,#102e69,#071d50);color:#fff}
+main.container{margin-top:22px}
+@media(max-width:620px){
+ .reference-hero{padding:25px 14px 28px}
+ .reference-crest-wrap{margin-bottom:16px}
+ .school-logo,.school-logo-fallback{width:clamp(126px,39vw,158px);height:clamp(126px,39vw,158px);border-width:4px}
+ .reference-school-name{gap:7px;font-size:clamp(14px,4.1vw,19px);letter-spacing:.015em}
+ .reference-school-name span{height:4px;flex:0 1 28px}
+ .reference-portal-title{font-size:clamp(31px,8.2vw,43px);line-height:1.06;margin:10px auto}
+ .reference-subtitle{font-size:clamp(15px,4vw,19px);line-height:1.4}
+ .reference-meta{gap:8px;margin-top:18px;padding:8px 13px;border-width:3px;font-size:clamp(12px,3.4vw,16px)}
+ nav{gap:9px;padding:14px 12px 5px}
+ nav button{min-height:68px;padding:10px 8px;border-width:3px;border-radius:18px;font-size:clamp(14px,3.7vw,17px)}
+}
+@media(max-width:370px){nav{grid-template-columns:1fr}nav button{min-height:58px}}
+</style>
+
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
