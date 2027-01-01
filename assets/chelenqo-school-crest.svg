@@ -7,7 +7,7 @@
  <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff16a"/><stop offset=".65" stop-color="#ff9c16"/><stop offset="1" stop-color="#ed4a12"/></linearGradient>
  <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1554c4"/><stop offset="1" stop-color="#082c85"/></linearGradient>
 </defs>
-<rect width="800" height="800" fill="#092f70"/>
+<!-- Transparent outer canvas lets the crest sit cleanly on the royal-blue and gold hero background. -->
 <circle cx="400" cy="385" r="340" fill="#fff" stroke="#e7eefc" stroke-width="9"/>
 <circle cx="400" cy="385" r="280" fill="#fff" stroke="#0b328d" stroke-width="8"/>
 <text font-family="Arial,sans-serif" font-size="43" font-weight="800" letter-spacing="1.3" fill="#092b86"><textPath href="#topArc" startOffset="50%" text-anchor="middle">CHELENQO SECONDARY SCHOOL</textPath></text>
