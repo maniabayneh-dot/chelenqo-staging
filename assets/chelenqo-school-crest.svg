@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
 <title id="title">CHELENQO Secondary School crest</title>
-<desc id="desc">A circular school crest with the school name, a torch above an open book, golden laurel branches, and the motto Knowledge, Excellence, Future.</desc>
+<desc id="desc">A circular school crest with dark blue school-name lettering, a torch above an open book, golden laurel branches, and the motto Knowledge, Excellence, Future.</desc>
 <defs>
  <path id="topArc" d="M 155,385 A 245,245 0 0 1 645,385"/>
  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe47a"/><stop offset=".5" stop-color="#d99a16"/><stop offset="1" stop-color="#a96b08"/></linearGradient>
