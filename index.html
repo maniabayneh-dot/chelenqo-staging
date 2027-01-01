@@ -233,6 +233,57 @@ main.container{max-width:1040px;margin-top:26px}
 .hero-brand{gap:28px}
 @media(max-width:600px){.school-logo{width:148px;height:148px;flex-basis:148px;padding:6px;border-width:4px}.hero-brand{gap:19px}}
 </style>
+
+<style id="chelenqo-blue-gold-hero-background">
+/* Staging-only hero background refinement. Keeps all existing login markup and handlers intact. */
+.portal-hero{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(40,145,235,.52) 0%,rgba(15,83,157,.18) 35%,transparent 62%),
+    radial-gradient(circle at 12% 24%,rgba(38,171,255,.30) 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 72%,rgba(255,205,83,.16) 0 2px,transparent 3px),
+    linear-gradient(128deg,#061b49 0%,#073b86 38%,#0759a5 68%,#08285e 100%);
+  position:relative;
+}
+.portal-hero:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  inset:-35% -12%;
+  background:
+    radial-gradient(ellipse at 12% 12%,transparent 0 34%,rgba(255,198,65,.95) 34.2% 35.1%,transparent 35.3%),
+    radial-gradient(ellipse at 95% 88%,transparent 0 37%,rgba(255,198,65,.78) 37.2% 38%,transparent 38.2%),
+    linear-gradient(150deg,transparent 44%,rgba(38,139,235,.18) 44.2% 57%,transparent 57.2%);
+  opacity:.72;
+}
+.portal-hero:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  width:clamp(230px,36vw,420px);
+  aspect-ratio:1;
+  right:-9%;
+  top:-38%;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:50%;
+  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.025),0 0 0 82px rgba(255,255,255,.018);
+}
+.portal-hero .hero-brand{position:relative;z-index:1}
+.portal-hero .hero-eyebrow{color:#f6d77d;text-shadow:0 1px 4px #00183d}
+.portal-hero .hero-meta{color:#fff;text-shadow:0 1px 4px #00183d}
+.portal-hero .school-logo{border-color:#e8b943;box-shadow:0 0 0 5px rgba(255,255,255,.14),0 14px 34px rgba(0,10,35,.45)}
+@media(max-width:600px){
+ .portal-hero{background:
+  radial-gradient(ellipse at 50% 28%,rgba(38,145,235,.48),transparent 58%),
+  linear-gradient(145deg,#061b49 0%,#07509a 58%,#08285e 100%)}
+ .portal-hero:before{inset:-18% -45%;opacity:.48}
+ .portal-hero:after{width:230px;right:-115px;top:-95px}
+}
+@media(prefers-reduced-motion:reduce){.portal-hero:before,.portal-hero:after{transition:none}}
+</style>
+
 </head>
 <body>
 <div id="stagingWarning">STAGING TEST SITE — NOT THE LIVE CHELENQO WEBSITE. Use test accounts and test data only.</div>
