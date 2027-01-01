@@ -917,9 +917,17 @@ $("newPasswordForm").addEventListener("submit",async e=>{
   button.disabled=false;
  }
 });
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
- auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
-});
+let db=null;
+try{
+ if(!window.supabase||typeof window.supabase.createClient!=="function"){
+  throw Error("Supabase JavaScript library did not load.");
+ }
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+  auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+ });
+}catch(error){
+ console.error("CHELENQO: Supabase client initialization failed:",error);
+}
 const panels=["studentPanel","examPanel","resultPanel","loginPanel","resetPanel","newPasswordPanel","teacherPanel","resultsPanel"];
 let student=null, currentUser=null, activeExam=null, questions=[], answers={}, currentQuestion=0, attemptId=null;
 let timerHandle=null, autoSubmitRetryHandle=null, answerSaveHandle=null, submitInFlight=false, answersDirty=false, secondsLeft=0, examDeadlineMs=0, autoSubmitStarted=false, authenticatedAdmin=false, currentRole=null, currentSubjects=[];
