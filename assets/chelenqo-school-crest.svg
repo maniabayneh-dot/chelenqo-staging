@@ -2,7 +2,7 @@
 <title id="title">CHELENQO Secondary School crest</title>
 <desc id="desc">A circular school crest with the school name, a torch above an open book, golden laurel branches, and the motto Knowledge, Excellence, Future.</desc>
 <defs>
- <path id="topArc" d="M 112,405 A 288,288 0 0 1 688,405"/>
+ <path id="topArc" d="M 155,385 A 245,245 0 0 1 645,385"/>
  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe47a"/><stop offset=".5" stop-color="#d99a16"/><stop offset="1" stop-color="#a96b08"/></linearGradient>
  <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff16a"/><stop offset=".65" stop-color="#ff9c16"/><stop offset="1" stop-color="#ed4a12"/></linearGradient>
  <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1554c4"/><stop offset="1" stop-color="#082c85"/></linearGradient>
