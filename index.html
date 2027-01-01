@@ -264,7 +264,7 @@ main.container{max-width:1040px;margin-top:26px}
 <input id="studentIdInput" maxlength="40" required autocomplete="username" autocapitalize="characters" placeholder="CHS-09-0001">
 <label for="studentPasswordInput">Password</label>
 <input id="studentPasswordInput" type="password" required autocomplete="current-password">
-<div id="studentCaptcha" class="captcha-box" aria-label="Student CAPTCHA verification"><div class="captcha-status">Loading Cloudflare security verification… If it stays blank, use Retry security check below.</div></div>
+<div id="studentCaptcha" class="captcha-box" aria-label="Student CAPTCHA verification"><div class="captcha-status">Loading Cloudflare security verification…</div></div><button id="studentCaptchaRetry" type="button" class="captcha-retry">Retry security check</button>
 <button id="studentLoginButton" class="primary">Student sign in</button>
 <p id="studentLoginMessage" role="alert"></p>
 </form>
@@ -333,7 +333,7 @@ main.container{max-width:1040px;margin-top:26px}
 <input id="loginEmail" type="email" required autocomplete="username" placeholder="teacher@example.com">
 <label for="loginPassword">Password</label>
 <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password">
-<div id="staffCaptcha" class="captcha-box" aria-label="Staff CAPTCHA verification" role="group"><div class="captcha-status">Loading Cloudflare security verification… If it stays blank, use Retry security check below.</div></div>
+<div id="staffCaptcha" class="captcha-box" aria-label="Staff CAPTCHA verification" role="group"><div class="captcha-status">Loading Cloudflare security verification…</div></div><button id="staffCaptchaRetry" type="button" class="captcha-retry">Retry security check</button>
 <div>
 <button id="forgotPasswordButton" type="button" class="secondary">Forgot password?</button>
 </div>
@@ -349,7 +349,7 @@ main.container{max-width:1040px;margin-top:26px}
 <form id="forgotPasswordForm">
 <label for="resetEmail">Email address</label>
 <input id="resetEmail" type="email" required autocomplete="email" placeholder="teacher@example.com">
-<div id="resetCaptcha" class="captcha-box" aria-label="Password reset CAPTCHA"><div class="captcha-status">Loading Cloudflare security verification…</div></div>
+<div id="resetCaptcha" class="captcha-box" aria-label="Password reset CAPTCHA"><div class="captcha-status">Loading Cloudflare security verification…</div></div><button id="resetCaptchaRetry" type="button" class="captcha-retry">Retry security check</button>
 <button id="sendResetButton" type="submit" class="primary">Send reset email</button>
 <button id="backToLoginButton" type="button" class="secondary">Back to sign in</button>
 <p id="resetMessage" role="alert"></p>
@@ -671,6 +671,8 @@ function renderCaptcha(kind){
         }
       });
       setCaptchaWidget(kind,widget);
+      const retryButton=document.getElementById(kind+"CaptchaRetry");
+      if(retryButton)retryButton.hidden=true;
       console.log("CHELENQO: Turnstile widget rendered:",kind);
       return true;
     }catch(error){
@@ -769,9 +771,9 @@ function showTurnstileFailure(kind,code){
   };
 
   box.appendChild(text);
-  box.appendChild(document.createElement("br"));
-  box.appendChild(retry);
   el.appendChild(box);
+  const retryButton=document.getElementById(kind+"CaptchaRetry");
+  if(retryButton)retryButton.hidden=false;
 
   message(
     messageId,
@@ -786,6 +788,28 @@ function resetCaptcha(kind){
     try{window.turnstile.reset(widget);}catch(e){}
   }
 }
+
+function retryCaptcha(kind){
+  const widget=captchaWidget(kind);
+  if(widget!==null&&window.turnstile){
+    try{window.turnstile.remove(widget);}catch(e){}
+  }
+  setCaptchaWidget(kind,null);
+  clearCaptchaToken(kind);
+  const container=captchaContainer(kind);
+  if(container)container.innerHTML='<div class="captcha-status">Retrying Cloudflare security verification…</div>';
+  const button=document.getElementById(kind+"CaptchaRetry");
+  if(button){button.disabled=true;button.textContent="Retrying…";}
+  waitForTurnstile(kind);
+  setTimeout(function(){
+    if(button){button.disabled=false;button.textContent="Retry security check";}
+  },1000);
+}
+
+["student","staff","reset"].forEach(function(kind){
+  const button=document.getElementById(kind+"CaptchaRetry");
+  if(button)button.addEventListener("click",function(){retryCaptcha(kind);});
+});
 
 window.addEventListener("load",function(){
   setTimeout(function(){
